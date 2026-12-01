@@ -1,0 +1,18 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: roboshop
+resources:
+  - namespace.yaml
+  - mysql.yaml
+  - mongodb.yaml
+  - redis.yaml
+  - rabbitmq.yaml
+  - catalogue.yaml
+  - user.yaml
+  - cart.yaml
+  - shipping.yaml
+  - payment.yaml
+  - ratings.yaml
+  - orders.yaml
+  - notification.yaml
+  - frontend.yaml

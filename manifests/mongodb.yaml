@@ -27,21 +27,6 @@ data:
 
     print('Users seed data loaded successfully');
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: mongodb
-  namespace: roboshop
-  labels:
-    app: mongodb
-    app.kubernetes.io/part-of: roboshop
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 5Gi
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -95,8 +80,7 @@ spec:
               memory: 768Mi
       volumes:
         - name: data
-          persistentVolumeClaim:
-            claimName: mongodb
+          emptyDir: {}
         - name: init
           configMap:
             name: mongodb-init

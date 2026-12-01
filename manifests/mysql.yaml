@@ -88,21 +88,6 @@ data:
         longitude DECIMAL(10,7)
     );
 ---
-apiVersion: v1
-kind: PersistentVolumeClaim
-metadata:
-  name: mysql
-  namespace: roboshop
-  labels:
-    app: mysql
-    app.kubernetes.io/part-of: roboshop
-spec:
-  accessModes:
-    - ReadWriteOnce
-  resources:
-    requests:
-      storage: 5Gi
----
 apiVersion: apps/v1
 kind: Deployment
 metadata:
@@ -159,8 +144,7 @@ spec:
               memory: 1Gi
       volumes:
         - name: data
-          persistentVolumeClaim:
-            claimName: mysql
+          emptyDir: {}
         - name: init
           configMap:
             name: mysql-init
